@@ -1,13 +1,193 @@
-body {
+/* Reset some default styles */
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Body styling for a clean background and font */
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, #ece9e6, #ffffff);
+  color: #333;
+  padding: 40px;
+}
+
+/* Container styling */
+div {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+/* Heading style */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+/* Labels style */
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #34495e;
+}
+
+/* Inputs style */
+input[type="text"] {
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 8px;
+  border: 1px solid #bdc3c7;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+input[type="text"]:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+/* Button container styling */
+.button {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Submit button style */
+button {
+  background-color: #3498db;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+  transition: background-color 0.3s, transform 0.2s;
+}
+button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* Record list styling */
+div > p {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 10px 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: background 0.3s;
+}
+
+div > p:hover {
+  background: #e2e6ea;
+}
+
+/* Buttons inside record list with spacing */
+div > p button {
+  background-color: transparent;
+  border: 2px solid #e74c3c;
+  color: #e74c3c;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+div > p button + button {
+  margin-left: 55px; /* adjust spacing here */
+}
+
+div > p button:first-child {
+  margin-left: 0; /* no margin on the first button */
+}
+
+div > p button:hover {
+  background-color: #e74c3c;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Style for each record item */
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin-top: 20px; /* space between records */
+  background: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: background 0.3s;
+  gap: 20px; /* space between text and buttons */
+}
+
+/* Text container for record info */
+.record-text {
+  flex: 1; /* take remaining space */
+  word-break: break-word;
+}
+
+/* Buttons container */
+.buttons-container {
+  display: flex;
+  gap: 15px; /* space between buttons */
+}
+
+.record-item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.record-text {
+  font-size: 1rem;
+  color: #2c3e50;
+  
+}
+
+.buttons-container {
+  display: flex;
+  gap: 25px; /* space between Edit and Delete */
+  justify-content: space-evenly;
+}
+
+.record-text p {
+  margin-bottom: 4px;
+}
+.record-text p {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+  align-items: baseline;
+}
+
+.record-text p strong {
+  min-width: 55px;  /* keeps label fixed width */
+  flex-shrink: 0;
+}
+
+.record-text p span {
+  word-break: break-all;  /* breaks long emails */
 }
