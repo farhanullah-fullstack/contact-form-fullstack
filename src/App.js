@@ -12,7 +12,7 @@ export default function App() {
 
 
   useEffect(() => {
-    fetch('http://localhost:2000/record')
+    fetch('https://contact-form-backend-w897.onrender.com/record')
       .then(resp => resp.json())
       .then(data => setRecords(data))
   }, []);
@@ -47,8 +47,8 @@ export default function App() {
     }
 
     const url = editId
-      ? `http://localhost:2000/record/${editId}`
-      : `http://localhost:2000/record`;
+      ? `https://contact-form-backend-w897.onrender.com/record/${editId}`
+      : `https://contact-form-backend-w897.onrender.com/record`;
     const method = editId ? "PUT" : "POST";
 
     await fetch(url, {
@@ -65,7 +65,7 @@ export default function App() {
     setAddress('');
 
 
-    fetch('http://localhost:2000/record',)
+    fetch('https://contact-form-backend-w897.onrender.com/record',)
       .then(resp => resp.json())
       .then(data => setRecords(data))
   };
@@ -78,7 +78,7 @@ export default function App() {
      if(!confirm)
       return;  // stop if user clicks Cancel
      
-    await fetch(`http://localhost:2000/record/${id}`, {
+    await fetch(`https://contact-form-backend-w897.onrender.com/record/${id}`, {
       method: "DELETE",
     });
     setRecords(records.filter((r) => r._id !== id));
