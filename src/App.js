@@ -39,8 +39,7 @@ export default function App() {
 
     // check if name and email already exists
     const duplicate = records.find(
-      (r) => r.name === name && r.email === email && r.age === age
-        && r.address === address
+      (r) => r.name === name && r.email === email
     );
     if (duplicate) {
       alert('The name and email is already exist');
@@ -74,6 +73,11 @@ export default function App() {
 
 
   const handleDelete = async (id) => {
+
+     const confirm = window.confirm("Are you sure you want to delete?");
+     if(!confirm)
+      return;  // stop if user clicks Cancel
+     
     await fetch(`http://localhost:2000/record/${id}`, {
       method: "DELETE",
     });
